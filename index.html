@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Consulta de Patrimônio</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f2f2f2;
+    margin:0;
+}
+
+.header{
+    background:#39b54a;
+    color:white;
+    padding:20px;
+    font-size:32px;
+    font-weight:bold;
+}
+
+.card{
+    max-width:600px;
+    margin:30px auto;
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 2px 10px rgba(0,0,0,.15);
+}
+
+.numero{
+    text-align:center;
+    font-size:48px;
+    color:#39b54a;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+.campo{
+    margin-bottom:15px;
+}
+
+.label{
+    font-weight:bold;
+}
+
+.valor{
+    background:#f5f5f5;
+    padding:10px;
+    border-radius:6px;
+    margin-top:5px;
+}
+
+.botao{
+    display:block;
+    text-align:center;
+    background:#39b54a;
+    color:white;
+    text-decoration:none;
+    padding:15px;
+    border-radius:8px;
+    margin-top:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    EMPRESA
+</div>
+
+<div class="card">
+
+    <div id="numero" class="numero">
+        Carregando...
+    </div>
+
+    <div class="campo">
+        <div class="label">Departamento</div>
+        <div id="departamento" class="valor"></div>
+    </div>
+
+    <div class="campo">
+        <div class="label">Descrição</div>
+        <div id="descricao" class="valor"></div>
+    </div>
+
+    <div class="campo">
+        <div class="label">Situação</div>
+        <div id="situacao" class="valor"></div>
+    </div>
+
+    <a class="botao" href="#">
+        Portal de Ativos
+    </a>
+
+</div>
+
+<script>
+
+async function carregar(){
+
+    const params = new URLSearchParams(window.location.search);
+    const pat = params.get("pat");
+
+    const resposta = await fetch("ativos.csv");
+    const texto = await resposta.text();
+
+    const linhas = texto.split("\n");
+
+    for(let i = 1; i < linhas.length; i++){
+
+        const colunas = linhas[i].trim().split(";");
+
+        if(colunas[0] === pat){
+
+            document.getElementById("numero").innerText =
+                colunas[0];
+
+            document.getElementById("departamento").innerText =
+                colunas[1];
+
+            document.getElementById("descricao").innerText =
+                colunas[2];
+
+            document.getElementById("situacao").innerText =
+                colunas[3];
+
+            return;
+        }
+    }
+
+    document.getElementById("numero").innerText =
+        "Patrimônio não encontrado";
+}
+
+carregar();
+
+</script>
+
+</body>
+</html>
